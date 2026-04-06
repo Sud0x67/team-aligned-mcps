@@ -1,0 +1,28 @@
+{
+  "id": "mcp-figma",
+  "slug": "figma",
+  "name": "Figma",
+  "description": "访问 Figma Dev Mode MCP server，获取设计上下文、代码生成信息和设计资源。",
+  "version": "0.1.0",
+  "author": "Figma",
+  "transport": "http",
+  "remote": {
+    "url": "https://mcp.figma.com/mcp"
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["design-context", "code-generation", "design-system", "assets"],
+  "declaredTools": ["get_code", "get_variable_defs", "get_code_connect_map", "get_screenshot"],
+  "recommendedFor": ["Designer", "Coder", "UI Engineer"],
+  "riskLevel": "low",
+  "tags": ["figma", "design", "ui", "codegen"],
+  "homepage": "https://www.figma.com/dev-mode/",
+  "docsUrl": "https://developers.figma.com/docs/figma-mcp-server/local-server-installation/",
+  "sources": [
+    "https://github.com/mcp/figma/dev-mode-mcp-server",
+    "https://developers.figma.com/docs/figma-mcp-server/local-server-installation/",
+    "https://www.figma.com/dev-mode/"
+  ]
+}
