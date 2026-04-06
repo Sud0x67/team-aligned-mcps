@@ -1,0 +1,27 @@
+{
+  "id": "mcp-filesystem",
+  "slug": "filesystem",
+  "name": "Filesystem",
+  "description": "通过 MCP 暴露本地文件系统读写能力，适合代码、文档和工作区浏览。",
+  "version": "0.1.0",
+  "author": "Anthropic / MCP",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-filesystem", "${workspacePath}"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["filesystem", "workspace", "artifacts"],
+  "declaredTools": ["read_file", "write_file", "create_directory", "list_directory", "move_file"],
+  "recommendedFor": ["Coder", "Designer", "Planner"],
+  "riskLevel": "high",
+  "tags": ["filesystem", "workspace", "local"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers"
+  ]
+}

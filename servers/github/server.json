@@ -1,0 +1,34 @@
+{
+  "id": "mcp-github",
+  "slug": "github",
+  "name": "GitHub",
+  "description": "访问仓库、Issue 和 Pull Request，适合代码协作和版本管理任务。",
+  "version": "0.1.0",
+  "author": "GitHub",
+  "transport": "http",
+  "remote": {
+    "url": "https://api.githubcopilot.com/mcp/"
+  },
+  "auth": {
+    "type": "header",
+    "fields": [
+      {
+        "key": "Authorization",
+        "label": "GitHub Token",
+        "required": true,
+        "secret": true,
+        "placeholder": "Bearer ghp_..."
+      }
+    ]
+  },
+  "capabilities": ["code", "issues", "pull-requests"],
+  "declaredTools": ["search_repositories", "search_code", "list_issues", "list_pull_requests"],
+  "recommendedFor": ["Coder", "Planner", "Researcher"],
+  "riskLevel": "medium",
+  "tags": ["github", "git", "code", "collaboration"],
+  "homepage": "https://github.com",
+  "docsUrl": "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server",
+  "sources": [
+    "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server"
+  ]
+}

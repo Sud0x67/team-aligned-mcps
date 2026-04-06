@@ -1,0 +1,35 @@
+{
+  "id": "mcp-notion",
+  "slug": "notion",
+  "name": "Notion",
+  "description": "访问 Notion 页面和数据库，适合知识库同步、内容整理和任务协作。",
+  "version": "0.1.0",
+  "author": "Notion",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@notionhq/notion-mcp-server"]
+  },
+  "auth": {
+    "type": "env",
+    "fields": [
+      {
+        "key": "OPENAPI_MCP_HEADERS",
+        "label": "Notion Authorization Headers",
+        "required": true,
+        "secret": true,
+        "placeholder": "{\"Authorization\":\"Bearer ntn_...\",\"Notion-Version\":\"2022-06-28\"}"
+      }
+    ]
+  },
+  "capabilities": ["knowledge-base", "documents", "databases"],
+  "declaredTools": ["search", "fetch", "create-pages", "update-page"],
+  "recommendedFor": ["Planner", "Researcher", "Manager"],
+  "riskLevel": "medium",
+  "tags": ["notion", "knowledge-base", "documents"],
+  "homepage": "https://www.notion.so",
+  "docsUrl": "https://github.com/makenotion/notion-mcp-server",
+  "sources": [
+    "https://github.com/makenotion/notion-mcp-server"
+  ]
+}

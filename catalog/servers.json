@@ -1,0 +1,264 @@
+{
+  "generatedAt": "2026-04-06T05:51:59.437Z",
+  "count": 5,
+  "servers": [
+    {
+      "id": "mcp-context7",
+      "slug": "context7",
+      "name": "Context7",
+      "description": "通过 MCP 检索最新官方文档和库参考资料，适合研发和研究场景。",
+      "version": "0.1.0",
+      "author": "Upstash",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@upstash/context7-mcp"
+        ]
+      },
+      "auth": {
+        "type": "env",
+        "fields": [
+          {
+            "key": "CONTEXT7_API_KEY",
+            "label": "Context7 API Key",
+            "required": true,
+            "secret": true,
+            "placeholder": "ctx7_..."
+          }
+        ]
+      },
+      "capabilities": [
+        "docs",
+        "search",
+        "reference"
+      ],
+      "declaredTools": [
+        "resolve-library-id",
+        "get-library-docs"
+      ],
+      "recommendedFor": [
+        "Researcher",
+        "Coder",
+        "Designer"
+      ],
+      "riskLevel": "low",
+      "tags": [
+        "documentation",
+        "research",
+        "search"
+      ],
+      "homepage": "https://context7.com",
+      "docsUrl": "https://github.com/upstash/context7",
+      "sources": [
+        "https://github.com/upstash/context7"
+      ]
+    },
+    {
+      "id": "mcp-filesystem",
+      "slug": "filesystem",
+      "name": "Filesystem",
+      "description": "通过 MCP 暴露本地文件系统读写能力，适合代码、文档和工作区浏览。",
+      "version": "0.1.0",
+      "author": "Anthropic / MCP",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-filesystem",
+          "${workspacePath}"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "filesystem",
+        "workspace",
+        "artifacts"
+      ],
+      "declaredTools": [
+        "read_file",
+        "write_file",
+        "create_directory",
+        "list_directory",
+        "move_file"
+      ],
+      "recommendedFor": [
+        "Coder",
+        "Designer",
+        "Planner"
+      ],
+      "riskLevel": "high",
+      "tags": [
+        "filesystem",
+        "workspace",
+        "local"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
+      "id": "mcp-github",
+      "slug": "github",
+      "name": "GitHub",
+      "description": "访问仓库、Issue 和 Pull Request，适合代码协作和版本管理任务。",
+      "version": "0.1.0",
+      "author": "GitHub",
+      "transport": "http",
+      "remote": {
+        "url": "https://api.githubcopilot.com/mcp/"
+      },
+      "auth": {
+        "type": "header",
+        "fields": [
+          {
+            "key": "Authorization",
+            "label": "GitHub Token",
+            "required": true,
+            "secret": true,
+            "placeholder": "Bearer ghp_..."
+          }
+        ]
+      },
+      "capabilities": [
+        "code",
+        "issues",
+        "pull-requests"
+      ],
+      "declaredTools": [
+        "search_repositories",
+        "search_code",
+        "list_issues",
+        "list_pull_requests"
+      ],
+      "recommendedFor": [
+        "Coder",
+        "Planner",
+        "Researcher"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "github",
+        "git",
+        "code",
+        "collaboration"
+      ],
+      "homepage": "https://github.com",
+      "docsUrl": "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server",
+      "sources": [
+        "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server"
+      ]
+    },
+    {
+      "id": "mcp-notion",
+      "slug": "notion",
+      "name": "Notion",
+      "description": "访问 Notion 页面和数据库，适合知识库同步、内容整理和任务协作。",
+      "version": "0.1.0",
+      "author": "Notion",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@notionhq/notion-mcp-server"
+        ]
+      },
+      "auth": {
+        "type": "env",
+        "fields": [
+          {
+            "key": "OPENAPI_MCP_HEADERS",
+            "label": "Notion Authorization Headers",
+            "required": true,
+            "secret": true,
+            "placeholder": "{\"Authorization\":\"Bearer ntn_...\",\"Notion-Version\":\"2022-06-28\"}"
+          }
+        ]
+      },
+      "capabilities": [
+        "knowledge-base",
+        "documents",
+        "databases"
+      ],
+      "declaredTools": [
+        "search",
+        "fetch",
+        "create-pages",
+        "update-page"
+      ],
+      "recommendedFor": [
+        "Planner",
+        "Researcher",
+        "Manager"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "notion",
+        "knowledge-base",
+        "documents"
+      ],
+      "homepage": "https://www.notion.so",
+      "docsUrl": "https://github.com/makenotion/notion-mcp-server",
+      "sources": [
+        "https://github.com/makenotion/notion-mcp-server"
+      ]
+    },
+    {
+      "id": "mcp-playwright",
+      "slug": "playwright",
+      "name": "Playwright",
+      "description": "通过 MCP 控制浏览器完成访问、点击、输入和截图，适合 UI 验证和网页任务。",
+      "version": "0.1.0",
+      "author": "Microsoft",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp@latest"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "browser",
+        "screenshot",
+        "automation"
+      ],
+      "declaredTools": [
+        "browser_navigate",
+        "browser_click",
+        "browser_type",
+        "browser_snapshot",
+        "browser_evaluate"
+      ],
+      "recommendedFor": [
+        "Designer",
+        "Coder",
+        "QA"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "browser",
+        "playwright",
+        "automation",
+        "testing"
+      ],
+      "homepage": "https://playwright.dev",
+      "docsUrl": "https://github.com/microsoft/playwright-mcp",
+      "sources": [
+        "https://github.com/microsoft/playwright-mcp"
+      ]
+    }
+  ]
+}

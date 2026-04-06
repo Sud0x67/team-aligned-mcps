@@ -1,0 +1,27 @@
+{
+  "id": "mcp-playwright",
+  "slug": "playwright",
+  "name": "Playwright",
+  "description": "通过 MCP 控制浏览器完成访问、点击、输入和截图，适合 UI 验证和网页任务。",
+  "version": "0.1.0",
+  "author": "Microsoft",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@playwright/mcp@latest"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["browser", "screenshot", "automation"],
+  "declaredTools": ["browser_navigate", "browser_click", "browser_type", "browser_snapshot", "browser_evaluate"],
+  "recommendedFor": ["Designer", "Coder", "QA"],
+  "riskLevel": "medium",
+  "tags": ["browser", "playwright", "automation", "testing"],
+  "homepage": "https://playwright.dev",
+  "docsUrl": "https://github.com/microsoft/playwright-mcp",
+  "sources": [
+    "https://github.com/microsoft/playwright-mcp"
+  ]
+}

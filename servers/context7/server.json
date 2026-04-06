@@ -1,0 +1,35 @@
+{
+  "id": "mcp-context7",
+  "slug": "context7",
+  "name": "Context7",
+  "description": "通过 MCP 检索最新官方文档和库参考资料，适合研发和研究场景。",
+  "version": "0.1.0",
+  "author": "Upstash",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@upstash/context7-mcp"]
+  },
+  "auth": {
+    "type": "env",
+    "fields": [
+      {
+        "key": "CONTEXT7_API_KEY",
+        "label": "Context7 API Key",
+        "required": true,
+        "secret": true,
+        "placeholder": "ctx7_..."
+      }
+    ]
+  },
+  "capabilities": ["docs", "search", "reference"],
+  "declaredTools": ["resolve-library-id", "get-library-docs"],
+  "recommendedFor": ["Researcher", "Coder", "Designer"],
+  "riskLevel": "low",
+  "tags": ["documentation", "research", "search"],
+  "homepage": "https://context7.com",
+  "docsUrl": "https://github.com/upstash/context7",
+  "sources": [
+    "https://github.com/upstash/context7"
+  ]
+}
