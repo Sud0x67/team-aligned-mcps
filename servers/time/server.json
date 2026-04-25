@@ -1,0 +1,25 @@
+{
+  "id": "mcp-time",
+  "slug": "time",
+  "name": "Time",
+  "description": "提供当前时间、时区转换和时间计算能力，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "uvx",
+    "args": ["mcp-server-time"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["time", "timezone", "date"],
+  "declaredTools": ["get_current_time", "convert_time"],
+  "recommendedFor": ["Planner", "Assistant", "Researcher"],
+  "riskLevel": "low",
+  "tags": ["time", "timezone", "date", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

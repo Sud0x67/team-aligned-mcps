@@ -1,0 +1,25 @@
+{
+  "id": "mcp-everything",
+  "slug": "everything",
+  "name": "Everything",
+  "description": "MCP 协议测试服务器，暴露示例工具、资源和提示词，适合客户端集成调试，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-everything"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["testing", "protocol", "tools", "resources", "prompts"],
+  "declaredTools": ["echo", "add", "longRunningOperation", "sampleLLM"],
+  "recommendedFor": ["MCP Developer", "QA", "Coder"],
+  "riskLevel": "low",
+  "tags": ["testing", "mcp", "protocol", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

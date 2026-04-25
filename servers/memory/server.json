@@ -1,0 +1,25 @@
+{
+  "id": "mcp-memory",
+  "slug": "memory",
+  "name": "Memory",
+  "description": "本地知识图谱记忆 MCP，用于保存实体、关系和观察记录，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-memory"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["memory", "knowledge-graph", "local-state"],
+  "declaredTools": ["create_entities", "create_relations", "add_observations", "search_nodes", "open_nodes"],
+  "recommendedFor": ["Planner", "Coder", "Researcher"],
+  "riskLevel": "medium",
+  "tags": ["memory", "knowledge-graph", "local", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

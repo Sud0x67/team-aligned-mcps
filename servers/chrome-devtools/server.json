@@ -1,0 +1,28 @@
+{
+  "id": "mcp-chrome-devtools",
+  "slug": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "description": "通过 Chrome DevTools 控制和检查浏览器页面，适合性能、控制台、网络和 DOM 调试，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Google Chrome",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "chrome-devtools-mcp@latest"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["browser", "devtools", "performance", "console", "network"],
+  "declaredTools": ["new_page", "navigate_page", "take_snapshot", "evaluate_script", "list_console_messages", "list_network_requests"],
+  "recommendedFor": ["Coder", "Debugger", "QA"],
+  "riskLevel": "medium",
+  "tags": ["chrome", "devtools", "browser", "debugging", "no-oauth"],
+  "homepage": "https://developer.chrome.com",
+  "docsUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "sources": [
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "https://docs.moonshot.cn/cli/example/chrome-devtools-mcp"
+  ]
+}

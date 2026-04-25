@@ -1,0 +1,25 @@
+{
+  "id": "mcp-fetch",
+  "slug": "fetch",
+  "name": "Fetch",
+  "description": "从 URL 获取网页内容并转换为适合模型阅读的文本，适合轻量网页读取，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "uvx",
+    "args": ["mcp-server-fetch"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["web", "fetch", "html-to-text"],
+  "declaredTools": ["fetch"],
+  "recommendedFor": ["Researcher", "Coder", "Planner"],
+  "riskLevel": "medium",
+  "tags": ["web", "fetch", "research", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "mcp-exa",
+  "slug": "exa",
+  "name": "Exa",
+  "description": "通过 Exa 进行神经搜索、网页发现和内容抓取，使用 API Key 配置，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Exa",
+  "transport": "http",
+  "remote": {
+    "url": "https://mcp.exa.ai/mcp"
+  },
+  "auth": {
+    "type": "header",
+    "fields": [
+      {
+        "key": "x-api-key",
+        "label": "Exa API Key",
+        "required": true,
+        "secret": true,
+        "placeholder": "exa_..."
+      }
+    ]
+  },
+  "capabilities": ["search", "research", "content-extraction", "web"],
+  "declaredTools": ["web_search_exa", "research_paper_search", "company_research", "crawling"],
+  "recommendedFor": ["Researcher", "Coder", "Analyst"],
+  "riskLevel": "medium",
+  "tags": ["search", "research", "api-key", "no-oauth"],
+  "homepage": "https://exa.ai",
+  "docsUrl": "https://github.com/exa-labs/exa-mcp-server",
+  "sources": [
+    "https://github.com/exa-labs/exa-mcp-server",
+    "https://docs.exa.ai/reference/exa-mcp"
+  ]
+}

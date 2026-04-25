@@ -1,7 +1,172 @@
 {
-  "generatedAt": "2026-04-06T05:56:31.678Z",
-  "count": 6,
+  "generatedAt": "2026-04-25T13:46:23.328Z",
+  "count": 21,
   "servers": [
+    {
+      "id": "mcp-brave-search",
+      "slug": "brave-search",
+      "name": "Brave Search",
+      "description": "通过 Brave Search API 进行网页和本地搜索，使用 API Key 配置，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol / Brave",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-brave-search"
+        ]
+      },
+      "auth": {
+        "type": "env",
+        "fields": [
+          {
+            "key": "BRAVE_API_KEY",
+            "label": "Brave Search API Key",
+            "required": true,
+            "secret": true,
+            "placeholder": "BSA..."
+          }
+        ]
+      },
+      "capabilities": [
+        "search",
+        "web",
+        "local-search"
+      ],
+      "declaredTools": [
+        "brave_web_search",
+        "brave_local_search"
+      ],
+      "recommendedFor": [
+        "Researcher",
+        "Coder",
+        "Planner"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "search",
+        "brave",
+        "api-key",
+        "no-oauth"
+      ],
+      "homepage": "https://brave.com/search/api/",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers",
+        "https://brave.com/search/api/"
+      ]
+    },
+    {
+      "id": "mcp-chrome-devtools",
+      "slug": "chrome-devtools",
+      "name": "Chrome DevTools",
+      "description": "通过 Chrome DevTools 控制和检查浏览器页面，适合性能、控制台、网络和 DOM 调试，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Google Chrome",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "chrome-devtools-mcp@latest"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "browser",
+        "devtools",
+        "performance",
+        "console",
+        "network"
+      ],
+      "declaredTools": [
+        "new_page",
+        "navigate_page",
+        "take_snapshot",
+        "evaluate_script",
+        "list_console_messages",
+        "list_network_requests"
+      ],
+      "recommendedFor": [
+        "Coder",
+        "Debugger",
+        "QA"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "chrome",
+        "devtools",
+        "browser",
+        "debugging",
+        "no-oauth"
+      ],
+      "homepage": "https://developer.chrome.com",
+      "docsUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "sources": [
+        "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "https://docs.moonshot.cn/cli/example/chrome-devtools-mcp"
+      ]
+    },
+    {
+      "id": "mcp-cloudflare",
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "description": "管理和查询 Cloudflare 资源的 MCP，使用 API Token 配置，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Cloudflare",
+      "transport": "http",
+      "remote": {
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "auth": {
+        "type": "header",
+        "fields": [
+          {
+            "key": "Authorization",
+            "label": "Cloudflare API Token",
+            "required": true,
+            "secret": true,
+            "placeholder": "Bearer cf_..."
+          }
+        ]
+      },
+      "capabilities": [
+        "cloudflare",
+        "dns",
+        "workers",
+        "logs",
+        "security"
+      ],
+      "declaredTools": [
+        "list_accounts",
+        "list_zones",
+        "query_dns",
+        "get_worker",
+        "query_logs"
+      ],
+      "recommendedFor": [
+        "DevOps",
+        "Coder",
+        "Security"
+      ],
+      "riskLevel": "high",
+      "tags": [
+        "cloudflare",
+        "infra",
+        "api-token",
+        "no-oauth"
+      ],
+      "homepage": "https://developers.cloudflare.com",
+      "docsUrl": "https://developers.cloudflare.com/agents/model-context-protocol/",
+      "sources": [
+        "https://developers.cloudflare.com/agents/model-context-protocol/",
+        "https://github.com/cloudflare/mcp-server-cloudflare"
+      ]
+    },
     {
       "id": "mcp-context7",
       "slug": "context7",
@@ -53,6 +218,154 @@
       "docsUrl": "https://github.com/upstash/context7",
       "sources": [
         "https://github.com/upstash/context7"
+      ]
+    },
+    {
+      "id": "mcp-everything",
+      "slug": "everything",
+      "name": "Everything",
+      "description": "MCP 协议测试服务器，暴露示例工具、资源和提示词，适合客户端集成调试，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-everything"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "testing",
+        "protocol",
+        "tools",
+        "resources",
+        "prompts"
+      ],
+      "declaredTools": [
+        "echo",
+        "add",
+        "longRunningOperation",
+        "sampleLLM"
+      ],
+      "recommendedFor": [
+        "MCP Developer",
+        "QA",
+        "Coder"
+      ],
+      "riskLevel": "low",
+      "tags": [
+        "testing",
+        "mcp",
+        "protocol",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
+      "id": "mcp-exa",
+      "slug": "exa",
+      "name": "Exa",
+      "description": "通过 Exa 进行神经搜索、网页发现和内容抓取，使用 API Key 配置，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Exa",
+      "transport": "http",
+      "remote": {
+        "url": "https://mcp.exa.ai/mcp"
+      },
+      "auth": {
+        "type": "header",
+        "fields": [
+          {
+            "key": "x-api-key",
+            "label": "Exa API Key",
+            "required": true,
+            "secret": true,
+            "placeholder": "exa_..."
+          }
+        ]
+      },
+      "capabilities": [
+        "search",
+        "research",
+        "content-extraction",
+        "web"
+      ],
+      "declaredTools": [
+        "web_search_exa",
+        "research_paper_search",
+        "company_research",
+        "crawling"
+      ],
+      "recommendedFor": [
+        "Researcher",
+        "Coder",
+        "Analyst"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "search",
+        "research",
+        "api-key",
+        "no-oauth"
+      ],
+      "homepage": "https://exa.ai",
+      "docsUrl": "https://github.com/exa-labs/exa-mcp-server",
+      "sources": [
+        "https://github.com/exa-labs/exa-mcp-server",
+        "https://docs.exa.ai/reference/exa-mcp"
+      ]
+    },
+    {
+      "id": "mcp-fetch",
+      "slug": "fetch",
+      "name": "Fetch",
+      "description": "从 URL 获取网页内容并转换为适合模型阅读的文本，适合轻量网页读取，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-fetch"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "web",
+        "fetch",
+        "html-to-text"
+      ],
+      "declaredTools": [
+        "fetch"
+      ],
+      "recommendedFor": [
+        "Researcher",
+        "Coder",
+        "Planner"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "web",
+        "fetch",
+        "research",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
       ]
     },
     {
@@ -152,6 +465,114 @@
       ]
     },
     {
+      "id": "mcp-firecrawl",
+      "slug": "firecrawl",
+      "name": "Firecrawl",
+      "description": "网页抓取、爬取和结构化提取 MCP，使用 API Key 配置，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Firecrawl",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "firecrawl-mcp"
+        ]
+      },
+      "auth": {
+        "type": "env",
+        "fields": [
+          {
+            "key": "FIRECRAWL_API_KEY",
+            "label": "Firecrawl API Key",
+            "required": true,
+            "secret": true,
+            "placeholder": "fc-..."
+          }
+        ]
+      },
+      "capabilities": [
+        "crawl",
+        "scrape",
+        "extract",
+        "web"
+      ],
+      "declaredTools": [
+        "firecrawl_scrape",
+        "firecrawl_crawl",
+        "firecrawl_map",
+        "firecrawl_extract"
+      ],
+      "recommendedFor": [
+        "Researcher",
+        "Coder",
+        "Analyst"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "crawl",
+        "scrape",
+        "api-key",
+        "no-oauth"
+      ],
+      "homepage": "https://www.firecrawl.dev",
+      "docsUrl": "https://github.com/mendableai/firecrawl-mcp-server",
+      "sources": [
+        "https://github.com/mendableai/firecrawl-mcp-server"
+      ]
+    },
+    {
+      "id": "mcp-git-local",
+      "slug": "git",
+      "name": "Git",
+      "description": "读取和操作本地 Git 仓库状态、diff、历史和分支信息，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-git",
+          "--repository",
+          "${workspacePath}"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "git",
+        "diff",
+        "history",
+        "local-repository"
+      ],
+      "declaredTools": [
+        "git_status",
+        "git_diff",
+        "git_log",
+        "git_show",
+        "git_branch"
+      ],
+      "recommendedFor": [
+        "Coder",
+        "Reviewer",
+        "Git Master"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "git",
+        "local",
+        "repository",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
       "id": "mcp-github",
       "slug": "github",
       "name": "GitHub",
@@ -201,6 +622,55 @@
       "docsUrl": "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server",
       "sources": [
         "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server"
+      ]
+    },
+    {
+      "id": "mcp-memory",
+      "slug": "memory",
+      "name": "Memory",
+      "description": "本地知识图谱记忆 MCP，用于保存实体、关系和观察记录，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-memory"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "memory",
+        "knowledge-graph",
+        "local-state"
+      ],
+      "declaredTools": [
+        "create_entities",
+        "create_relations",
+        "add_observations",
+        "search_nodes",
+        "open_nodes"
+      ],
+      "recommendedFor": [
+        "Planner",
+        "Coder",
+        "Researcher"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "memory",
+        "knowledge-graph",
+        "local",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
       ]
     },
     {
@@ -305,6 +775,316 @@
       "docsUrl": "https://github.com/microsoft/playwright-mcp",
       "sources": [
         "https://github.com/microsoft/playwright-mcp"
+      ]
+    },
+    {
+      "id": "mcp-postgres",
+      "slug": "postgres",
+      "name": "Postgres",
+      "description": "连接 PostgreSQL 数据库执行只读查询和 schema 浏览，使用连接字符串，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-postgres",
+          "${postgresConnectionString}"
+        ]
+      },
+      "auth": {
+        "type": "connectionString",
+        "fields": [
+          {
+            "key": "POSTGRES_CONNECTION_STRING",
+            "label": "Postgres Connection String",
+            "required": true,
+            "secret": true,
+            "placeholder": "postgresql://user:password@host:5432/db"
+          }
+        ]
+      },
+      "capabilities": [
+        "database",
+        "postgres",
+        "schema",
+        "query"
+      ],
+      "declaredTools": [
+        "query"
+      ],
+      "recommendedFor": [
+        "Analyst",
+        "Coder",
+        "Debugger"
+      ],
+      "riskLevel": "high",
+      "tags": [
+        "postgres",
+        "database",
+        "sql",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
+      "id": "mcp-puppeteer",
+      "slug": "puppeteer",
+      "name": "Puppeteer",
+      "description": "通过 Puppeteer 控制浏览器、截图和执行页面脚本，适合网页验证，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-puppeteer"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "browser",
+        "automation",
+        "screenshot",
+        "javascript"
+      ],
+      "declaredTools": [
+        "puppeteer_navigate",
+        "puppeteer_screenshot",
+        "puppeteer_click",
+        "puppeteer_fill",
+        "puppeteer_evaluate"
+      ],
+      "recommendedFor": [
+        "QA",
+        "Coder",
+        "Designer"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "browser",
+        "puppeteer",
+        "automation",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
+      "id": "mcp-sequential-thinking",
+      "slug": "sequential-thinking",
+      "name": "Sequential Thinking",
+      "description": "提供分步推理和计划展开工具，适合复杂问题拆解和迭代规划，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "reasoning",
+        "planning",
+        "decomposition"
+      ],
+      "declaredTools": [
+        "sequentialthinking"
+      ],
+      "recommendedFor": [
+        "Planner",
+        "Architect",
+        "Debugger"
+      ],
+      "riskLevel": "low",
+      "tags": [
+        "thinking",
+        "planning",
+        "reasoning",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
+      "id": "mcp-sqlite",
+      "slug": "sqlite",
+      "name": "SQLite",
+      "description": "连接本地 SQLite 数据库执行查询和数据浏览，适合本地数据分析，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-sqlite",
+          "--db-path",
+          "${sqliteDbPath}"
+        ]
+      },
+      "auth": {
+        "type": "env",
+        "fields": [
+          {
+            "key": "SQLITE_DB_PATH",
+            "label": "SQLite DB Path",
+            "required": true,
+            "secret": false,
+            "placeholder": "/path/to/database.sqlite"
+          }
+        ]
+      },
+      "capabilities": [
+        "database",
+        "sqlite",
+        "query",
+        "local-data"
+      ],
+      "declaredTools": [
+        "read_query",
+        "write_query",
+        "create_table",
+        "list_tables",
+        "describe_table"
+      ],
+      "recommendedFor": [
+        "Analyst",
+        "Coder",
+        "Researcher"
+      ],
+      "riskLevel": "high",
+      "tags": [
+        "sqlite",
+        "database",
+        "local",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
+      "id": "mcp-tavily",
+      "slug": "tavily",
+      "name": "Tavily",
+      "description": "面向 AI Agent 的网页搜索 MCP，使用 API Key 配置，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Tavily",
+      "transport": "stdio",
+      "launcher": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "tavily-mcp@latest"
+        ]
+      },
+      "auth": {
+        "type": "env",
+        "fields": [
+          {
+            "key": "TAVILY_API_KEY",
+            "label": "Tavily API Key",
+            "required": true,
+            "secret": true,
+            "placeholder": "tvly-..."
+          }
+        ]
+      },
+      "capabilities": [
+        "search",
+        "web",
+        "research",
+        "extract"
+      ],
+      "declaredTools": [
+        "tavily_search",
+        "tavily_extract",
+        "tavily_crawl"
+      ],
+      "recommendedFor": [
+        "Researcher",
+        "Coder",
+        "Planner"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "search",
+        "web",
+        "api-key",
+        "no-oauth"
+      ],
+      "homepage": "https://tavily.com",
+      "docsUrl": "https://github.com/tavily-ai/tavily-mcp",
+      "sources": [
+        "https://github.com/tavily-ai/tavily-mcp"
+      ]
+    },
+    {
+      "id": "mcp-time",
+      "slug": "time",
+      "name": "Time",
+      "description": "提供当前时间、时区转换和时间计算能力，不需要 OAuth。",
+      "version": "0.1.0",
+      "author": "Model Context Protocol",
+      "transport": "stdio",
+      "launcher": {
+        "command": "uvx",
+        "args": [
+          "mcp-server-time"
+        ]
+      },
+      "auth": {
+        "type": "none",
+        "fields": []
+      },
+      "capabilities": [
+        "time",
+        "timezone",
+        "date"
+      ],
+      "declaredTools": [
+        "get_current_time",
+        "convert_time"
+      ],
+      "recommendedFor": [
+        "Planner",
+        "Assistant",
+        "Researcher"
+      ],
+      "riskLevel": "low",
+      "tags": [
+        "time",
+        "timezone",
+        "date",
+        "no-oauth"
+      ],
+      "homepage": "https://modelcontextprotocol.io",
+      "docsUrl": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        "https://github.com/modelcontextprotocol/servers"
       ]
     }
   ]

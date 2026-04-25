@@ -1,0 +1,33 @@
+{
+  "id": "mcp-firecrawl",
+  "slug": "firecrawl",
+  "name": "Firecrawl",
+  "description": "网页抓取、爬取和结构化提取 MCP，使用 API Key 配置，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Firecrawl",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "firecrawl-mcp"]
+  },
+  "auth": {
+    "type": "env",
+    "fields": [
+      {
+        "key": "FIRECRAWL_API_KEY",
+        "label": "Firecrawl API Key",
+        "required": true,
+        "secret": true,
+        "placeholder": "fc-..."
+      }
+    ]
+  },
+  "capabilities": ["crawl", "scrape", "extract", "web"],
+  "declaredTools": ["firecrawl_scrape", "firecrawl_crawl", "firecrawl_map", "firecrawl_extract"],
+  "recommendedFor": ["Researcher", "Coder", "Analyst"],
+  "riskLevel": "medium",
+  "tags": ["crawl", "scrape", "api-key", "no-oauth"],
+  "homepage": "https://www.firecrawl.dev",
+  "docsUrl": "https://github.com/mendableai/firecrawl-mcp-server",
+  "sources": ["https://github.com/mendableai/firecrawl-mcp-server"]
+}

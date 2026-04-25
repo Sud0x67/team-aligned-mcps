@@ -1,0 +1,36 @@
+{
+  "id": "mcp-brave-search",
+  "slug": "brave-search",
+  "name": "Brave Search",
+  "description": "通过 Brave Search API 进行网页和本地搜索，使用 API Key 配置，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol / Brave",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-brave-search"]
+  },
+  "auth": {
+    "type": "env",
+    "fields": [
+      {
+        "key": "BRAVE_API_KEY",
+        "label": "Brave Search API Key",
+        "required": true,
+        "secret": true,
+        "placeholder": "BSA..."
+      }
+    ]
+  },
+  "capabilities": ["search", "web", "local-search"],
+  "declaredTools": ["brave_web_search", "brave_local_search"],
+  "recommendedFor": ["Researcher", "Coder", "Planner"],
+  "riskLevel": "medium",
+  "tags": ["search", "brave", "api-key", "no-oauth"],
+  "homepage": "https://brave.com/search/api/",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers",
+    "https://brave.com/search/api/"
+  ]
+}

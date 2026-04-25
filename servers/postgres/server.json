@@ -1,0 +1,33 @@
+{
+  "id": "mcp-postgres",
+  "slug": "postgres",
+  "name": "Postgres",
+  "description": "连接 PostgreSQL 数据库执行只读查询和 schema 浏览，使用连接字符串，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-postgres", "${postgresConnectionString}"]
+  },
+  "auth": {
+    "type": "connectionString",
+    "fields": [
+      {
+        "key": "POSTGRES_CONNECTION_STRING",
+        "label": "Postgres Connection String",
+        "required": true,
+        "secret": true,
+        "placeholder": "postgresql://user:password@host:5432/db"
+      }
+    ]
+  },
+  "capabilities": ["database", "postgres", "schema", "query"],
+  "declaredTools": ["query"],
+  "recommendedFor": ["Analyst", "Coder", "Debugger"],
+  "riskLevel": "high",
+  "tags": ["postgres", "database", "sql", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

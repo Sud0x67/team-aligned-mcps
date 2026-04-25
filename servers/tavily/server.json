@@ -1,0 +1,33 @@
+{
+  "id": "mcp-tavily",
+  "slug": "tavily",
+  "name": "Tavily",
+  "description": "面向 AI Agent 的网页搜索 MCP，使用 API Key 配置，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Tavily",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "tavily-mcp@latest"]
+  },
+  "auth": {
+    "type": "env",
+    "fields": [
+      {
+        "key": "TAVILY_API_KEY",
+        "label": "Tavily API Key",
+        "required": true,
+        "secret": true,
+        "placeholder": "tvly-..."
+      }
+    ]
+  },
+  "capabilities": ["search", "web", "research", "extract"],
+  "declaredTools": ["tavily_search", "tavily_extract", "tavily_crawl"],
+  "recommendedFor": ["Researcher", "Coder", "Planner"],
+  "riskLevel": "medium",
+  "tags": ["search", "web", "api-key", "no-oauth"],
+  "homepage": "https://tavily.com",
+  "docsUrl": "https://github.com/tavily-ai/tavily-mcp",
+  "sources": ["https://github.com/tavily-ai/tavily-mcp"]
+}

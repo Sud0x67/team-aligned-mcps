@@ -1,0 +1,25 @@
+{
+  "id": "mcp-puppeteer",
+  "slug": "puppeteer",
+  "name": "Puppeteer",
+  "description": "通过 Puppeteer 控制浏览器、截图和执行页面脚本，适合网页验证，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-puppeteer"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["browser", "automation", "screenshot", "javascript"],
+  "declaredTools": ["puppeteer_navigate", "puppeteer_screenshot", "puppeteer_click", "puppeteer_fill", "puppeteer_evaluate"],
+  "recommendedFor": ["QA", "Coder", "Designer"],
+  "riskLevel": "medium",
+  "tags": ["browser", "puppeteer", "automation", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "mcp-sqlite",
+  "slug": "sqlite",
+  "name": "SQLite",
+  "description": "连接本地 SQLite 数据库执行查询和数据浏览，适合本地数据分析，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "uvx",
+    "args": ["mcp-server-sqlite", "--db-path", "${sqliteDbPath}"]
+  },
+  "auth": {
+    "type": "env",
+    "fields": [
+      {
+        "key": "SQLITE_DB_PATH",
+        "label": "SQLite DB Path",
+        "required": true,
+        "secret": false,
+        "placeholder": "/path/to/database.sqlite"
+      }
+    ]
+  },
+  "capabilities": ["database", "sqlite", "query", "local-data"],
+  "declaredTools": ["read_query", "write_query", "create_table", "list_tables", "describe_table"],
+  "recommendedFor": ["Analyst", "Coder", "Researcher"],
+  "riskLevel": "high",
+  "tags": ["sqlite", "database", "local", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

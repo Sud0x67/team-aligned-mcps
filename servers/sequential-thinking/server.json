@@ -1,0 +1,25 @@
+{
+  "id": "mcp-sequential-thinking",
+  "slug": "sequential-thinking",
+  "name": "Sequential Thinking",
+  "description": "提供分步推理和计划展开工具，适合复杂问题拆解和迭代规划，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["reasoning", "planning", "decomposition"],
+  "declaredTools": ["sequentialthinking"],
+  "recommendedFor": ["Planner", "Architect", "Debugger"],
+  "riskLevel": "low",
+  "tags": ["thinking", "planning", "reasoning", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

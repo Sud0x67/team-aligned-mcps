@@ -1,0 +1,25 @@
+{
+  "id": "mcp-git-local",
+  "slug": "git",
+  "name": "Git",
+  "description": "读取和操作本地 Git 仓库状态、diff、历史和分支信息，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Model Context Protocol",
+  "transport": "stdio",
+  "launcher": {
+    "command": "uvx",
+    "args": ["mcp-server-git", "--repository", "${workspacePath}"]
+  },
+  "auth": {
+    "type": "none",
+    "fields": []
+  },
+  "capabilities": ["git", "diff", "history", "local-repository"],
+  "declaredTools": ["git_status", "git_diff", "git_log", "git_show", "git_branch"],
+  "recommendedFor": ["Coder", "Reviewer", "Git Master"],
+  "riskLevel": "medium",
+  "tags": ["git", "local", "repository", "no-oauth"],
+  "homepage": "https://modelcontextprotocol.io",
+  "docsUrl": "https://github.com/modelcontextprotocol/servers",
+  "sources": ["https://github.com/modelcontextprotocol/servers"]
+}

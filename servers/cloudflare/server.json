@@ -1,0 +1,35 @@
+{
+  "id": "mcp-cloudflare",
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "description": "管理和查询 Cloudflare 资源的 MCP，使用 API Token 配置，不需要 OAuth。",
+  "version": "0.1.0",
+  "author": "Cloudflare",
+  "transport": "http",
+  "remote": {
+    "url": "https://mcp.cloudflare.com/mcp"
+  },
+  "auth": {
+    "type": "header",
+    "fields": [
+      {
+        "key": "Authorization",
+        "label": "Cloudflare API Token",
+        "required": true,
+        "secret": true,
+        "placeholder": "Bearer cf_..."
+      }
+    ]
+  },
+  "capabilities": ["cloudflare", "dns", "workers", "logs", "security"],
+  "declaredTools": ["list_accounts", "list_zones", "query_dns", "get_worker", "query_logs"],
+  "recommendedFor": ["DevOps", "Coder", "Security"],
+  "riskLevel": "high",
+  "tags": ["cloudflare", "infra", "api-token", "no-oauth"],
+  "homepage": "https://developers.cloudflare.com",
+  "docsUrl": "https://developers.cloudflare.com/agents/model-context-protocol/",
+  "sources": [
+    "https://developers.cloudflare.com/agents/model-context-protocol/",
+    "https://github.com/cloudflare/mcp-server-cloudflare"
+  ]
+}
