@@ -63,11 +63,12 @@ node scripts/build-catalog.mjs
 
 ## 当前收录策略
 
-当前 TeamAligned MCP 功能还不支持 OAuth，因此新增条目优先选择：
+当前 TeamAligned MCP 功能优先支持可直接配置的本地或 token 类 MCP；对于常用远端 OAuth MCP，也可以先收录元数据，供前端展示和后续连接流程使用。
 
 - `auth.type = "none"` 的本地 stdio MCP
 - `auth.type = "env"` 的 API Key / token MCP
 - `auth.type = "header"` 的 Bearer token 或 API Key MCP
 - `auth.type = "connectionString"` 的数据库连接字符串 MCP
+- `auth.type = "oauth"` 的远端 OAuth MCP
 
-暂不收录只能通过 OAuth 授权完成登录的远端 MCP。每个 `server.json` 的 `sources` 字段记录 GitHub 仓库、官方文档或 Kimi/Vercel/Anthropic/Codex 生态来源，方便后续审计和升级。
+每个 `server.json` 的 `sources` 字段记录 GitHub 仓库、官方文档或 Kimi/Vercel/Anthropic/Codex 生态来源，方便后续审计和升级。

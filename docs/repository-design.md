@@ -37,8 +37,9 @@
 
 ### 鉴权信息
 
-- `auth.type`: `none` | `env` | `header`
+- `auth.type`: `none` | `env` | `header` | `connectionString` | `oauth`
 - `auth.fields`: 前端要向用户收集的字段定义
+- `auth.oauth`: OAuth 服务的补充元数据，例如版本、PKCE、DCR、授权端点和 token 端点
 
 ### 产品信息
 

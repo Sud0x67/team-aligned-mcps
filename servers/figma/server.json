@@ -10,19 +10,25 @@
     "url": "https://mcp.figma.com/mcp"
   },
   "auth": {
-    "type": "none",
+    "type": "oauth",
+    "oauth": {
+      "version": "2.0",
+      "dynamicClientRegistration": true,
+      "pkce": true
+    },
     "fields": []
   },
   "capabilities": ["design-context", "code-generation", "design-system", "assets"],
   "declaredTools": ["get_code", "get_variable_defs", "get_code_connect_map", "get_screenshot"],
   "recommendedFor": ["Designer", "Coder", "UI Engineer"],
-  "riskLevel": "low",
-  "tags": ["figma", "design", "ui", "codegen"],
+  "riskLevel": "medium",
+  "tags": ["figma", "design", "ui", "codegen", "oauth", "remote"],
   "homepage": "https://www.figma.com/dev-mode/",
-  "docsUrl": "https://developers.figma.com/docs/figma-mcp-server/local-server-installation/",
+  "docsUrl": "https://help.figma.com/hc/en-us/articles/35281350665623-Figma-MCP-collection-How-to-set-up-the-Figma-remote-MCP-server",
   "sources": [
-    "https://github.com/mcp/figma/dev-mode-mcp-server",
-    "https://developers.figma.com/docs/figma-mcp-server/local-server-installation/",
+    "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server",
+    "https://help.figma.com/hc/en-us/articles/35281350665623-Figma-MCP-collection-How-to-set-up-the-Figma-remote-MCP-server",
+    "https://developers.figma.com/docs/figma-mcp-server",
     "https://www.figma.com/dev-mode/"
   ]
 }

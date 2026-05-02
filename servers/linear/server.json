@@ -1,0 +1,31 @@
+{
+  "id": "mcp-linear",
+  "slug": "linear",
+  "name": "Linear",
+  "description": "访问 Linear Issue、项目和评论，适合产品研发协作、缺陷跟踪和路线图管理。",
+  "version": "0.1.0",
+  "author": "Linear",
+  "transport": "http",
+  "remote": {
+    "url": "https://mcp.linear.app/mcp"
+  },
+  "auth": {
+    "type": "oauth",
+    "oauth": {
+      "version": "2.1",
+      "dynamicClientRegistration": true,
+      "pkce": true
+    },
+    "fields": []
+  },
+  "capabilities": ["issues", "projects", "comments", "team-collaboration"],
+  "declaredTools": ["find_issues", "create_issue", "update_issue", "create_comment"],
+  "recommendedFor": ["Planner", "Coder", "Manager"],
+  "riskLevel": "medium",
+  "tags": ["linear", "issues", "projects", "oauth", "remote"],
+  "homepage": "https://linear.app",
+  "docsUrl": "https://linear.app/docs/mcp",
+  "sources": [
+    "https://linear.app/docs/mcp"
+  ]
+}

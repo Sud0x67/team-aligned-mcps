@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-04-25T13:46:23.328Z",
-  "count": 21,
+  "generatedAt": "2026-05-02T17:50:13.642Z",
+  "count": 23,
   "servers": [
     {
       "id": "mcp-brave-search",
@@ -380,7 +380,12 @@
         "url": "https://mcp.figma.com/mcp"
       },
       "auth": {
-        "type": "none",
+        "type": "oauth",
+        "oauth": {
+          "version": "2.0",
+          "dynamicClientRegistration": true,
+          "pkce": true
+        },
         "fields": []
       },
       "capabilities": [
@@ -400,18 +405,21 @@
         "Coder",
         "UI Engineer"
       ],
-      "riskLevel": "low",
+      "riskLevel": "medium",
       "tags": [
         "figma",
         "design",
         "ui",
-        "codegen"
+        "codegen",
+        "oauth",
+        "remote"
       ],
       "homepage": "https://www.figma.com/dev-mode/",
-      "docsUrl": "https://developers.figma.com/docs/figma-mcp-server/local-server-installation/",
+      "docsUrl": "https://help.figma.com/hc/en-us/articles/35281350665623-Figma-MCP-collection-How-to-set-up-the-Figma-remote-MCP-server",
       "sources": [
-        "https://github.com/mcp/figma/dev-mode-mcp-server",
-        "https://developers.figma.com/docs/figma-mcp-server/local-server-installation/",
+        "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server",
+        "https://help.figma.com/hc/en-us/articles/35281350665623-Figma-MCP-collection-How-to-set-up-the-Figma-remote-MCP-server",
+        "https://developers.figma.com/docs/figma-mcp-server",
         "https://www.figma.com/dev-mode/"
       ]
     },
@@ -622,6 +630,57 @@
       "docsUrl": "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server",
       "sources": [
         "https://docs.github.com/en/copilot/how-tos/context/model-context-protocol/using-the-github-mcp-server"
+      ]
+    },
+    {
+      "id": "mcp-linear",
+      "slug": "linear",
+      "name": "Linear",
+      "description": "访问 Linear Issue、项目和评论，适合产品研发协作、缺陷跟踪和路线图管理。",
+      "version": "0.1.0",
+      "author": "Linear",
+      "transport": "http",
+      "remote": {
+        "url": "https://mcp.linear.app/mcp"
+      },
+      "auth": {
+        "type": "oauth",
+        "oauth": {
+          "version": "2.1",
+          "dynamicClientRegistration": true,
+          "pkce": true
+        },
+        "fields": []
+      },
+      "capabilities": [
+        "issues",
+        "projects",
+        "comments",
+        "team-collaboration"
+      ],
+      "declaredTools": [
+        "find_issues",
+        "create_issue",
+        "update_issue",
+        "create_comment"
+      ],
+      "recommendedFor": [
+        "Planner",
+        "Coder",
+        "Manager"
+      ],
+      "riskLevel": "medium",
+      "tags": [
+        "linear",
+        "issues",
+        "projects",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://linear.app",
+      "docsUrl": "https://linear.app/docs/mcp",
+      "sources": [
+        "https://linear.app/docs/mcp"
       ]
     },
     {
@@ -925,6 +984,85 @@
       "docsUrl": "https://github.com/modelcontextprotocol/servers",
       "sources": [
         "https://github.com/modelcontextprotocol/servers"
+      ]
+    },
+    {
+      "id": "mcp-slack",
+      "slug": "slack",
+      "name": "Slack",
+      "description": "访问 Slack 消息、频道、成员和 Canvas，适合团队上下文检索、消息协作和知识整理。",
+      "version": "0.1.0",
+      "author": "Slack",
+      "transport": "http",
+      "remote": {
+        "url": "https://mcp.slack.com/mcp"
+      },
+      "auth": {
+        "type": "oauth",
+        "oauth": {
+          "version": "2.0",
+          "dynamicClientRegistration": false,
+          "pkce": true,
+          "authorizationUrl": "https://slack.com/oauth/v2_user/authorize",
+          "tokenUrl": "https://slack.com/api/oauth.v2.user.access",
+          "metadataUrls": [
+            "https://mcp.slack.com/.well-known/oauth-protected-resource",
+            "https://mcp.slack.com/.well-known/oauth-authorization-server"
+          ]
+        },
+        "fields": [
+          {
+            "key": "SLACK_CLIENT_ID",
+            "label": "Slack OAuth Client ID",
+            "required": true,
+            "secret": false,
+            "placeholder": "1234567890.1234567890"
+          },
+          {
+            "key": "SLACK_CLIENT_SECRET",
+            "label": "Slack OAuth Client Secret",
+            "required": true,
+            "secret": true,
+            "placeholder": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        ]
+      },
+      "capabilities": [
+        "messages",
+        "channels",
+        "files",
+        "users",
+        "canvases"
+      ],
+      "declaredTools": [
+        "search_messages",
+        "search_users",
+        "search_channels",
+        "send_message",
+        "read_channel",
+        "read_thread",
+        "create_canvas",
+        "update_canvas",
+        "read_canvas"
+      ],
+      "recommendedFor": [
+        "Manager",
+        "Researcher",
+        "Support"
+      ],
+      "riskLevel": "high",
+      "tags": [
+        "slack",
+        "chat",
+        "collaboration",
+        "oauth",
+        "remote"
+      ],
+      "homepage": "https://slack.com",
+      "docsUrl": "https://docs.slack.dev/ai/slack-mcp-server/",
+      "sources": [
+        "https://docs.slack.dev/ai/slack-mcp-server/",
+        "https://slack.com/help/articles/48855576908307-Guide-to-the-Slack-MCP-server"
       ]
     },
     {
